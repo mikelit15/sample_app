@@ -1,5 +1,8 @@
 # SampleApp
 
+This is the sample application for
+*Phoenix Tutorial: Learn Web Development with Phoenix* by Binh Tran
+
 To start your Phoenix server:
 
 * Run `mix setup` to install and setup dependencies
