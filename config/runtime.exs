@@ -32,6 +32,7 @@ if config_env() == :prod do
 
   config :sample_app, SampleApp.Repo,
     ssl: true,
+    ssl_opts: [verify: :verify_none],
     url: database_url,
     pool_size: String.to_integer(System.get_env("POOL_SIZE") || "10"),
     # For machines with several cores, consider starting multiple pools of `pool_size`
@@ -51,7 +52,7 @@ if config_env() == :prod do
       """
 
   host = System.get_env("PHX_HOST") || ".gigalixirapp.com"
-  port = String.to_integer(System.get_env("PORT") || "5432")
+  port = String.to_integer(System.get_env("PORT") || "4000")
 
   config :sample_app, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
