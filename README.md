@@ -1,34 +1,15 @@
 # Phoenix Tutorial sample app
 
-This is the sample application for Binh Tran's *Phoenix Tutorial: Learn Web Development with Phoenix*. At this stage, the public home page displays `hello, world!` The project is a small example of how a Phoenix router hands a request to a controller.
+This exercise from Binh Tran's *Phoenix Tutorial: Learn Web Development with Phoenix* gives a beginning Elixir developer a short request to trace from URL to response. Visit `/` and the entire page reads `hello, world!`.
+
+![The browser displays hello, world! at the top left.](docs/screenshots/home.png)
+
+## Where the greeting comes from
+
+When the browser requests `GET /`, the Phoenix router matches the path to `PageController.hello/2`. The action calls `html/2` with the greeting. You can see the same lowercase text and comma in a browser or in the response body from `curl http://localhost:4000/`. [Router](lib/sample_app_web/router.ex) · [Page controller](lib/sample_app_web/controllers/page_controller.ex)
+
+The controller also has a `home/2` action that renders a HEEx template. Editing that template changes what `home/2` would render. To change the page at the current URL, edit the text in `hello/2`. The controller test still expects the welcome page from the original template. [Home template](lib/sample_app_web/controllers/page_html/home.html.heex) · [Controller test](test/sample_app_web/controllers/page_controller_test.exs)
 
 ## Run locally
 
-Use Elixir 1.19.1 with Erlang/OTP 28.1.1, the pair in the [buildpack configuration](elixir_buildpack.config). Start PostgreSQL on localhost. Check that the database settings in [config/dev.exs](config/dev.exs) match a local PostgreSQL role that can create `sample_app_dev`.
-
-Start the app from the repository root.
-
-```sh
-mix setup
-mix phx.server
-```
-
-If Mix prompts to install Hex or Rebar, accept the prompts. The setup alias fetches dependencies, creates the development database, runs migrations and seeds, and builds the browser assets.
-
-Open [the home page](http://localhost:4000/) or check the response from a second terminal.
-
-```sh
-curl http://localhost:4000/
-```
-
-The response body is `hello, world!`, including the lowercase letters and comma. Press Ctrl+C to stop the server.
-
-![The browser displays hello, world! in lowercase at the top left.](docs/screenshots/home.png)
-
-*The browser renders the controller's HTML response directly.*
-
-## Trace the request
-
-The [router](lib/sample_app_web/router.ex) sends `GET /` to `PageController.hello/2`. The [controller](lib/sample_app_web/controllers/page_controller.ex) returns the greeting directly with `html/2`. The generated [home template](lib/sample_app_web/controllers/page_html/home.html.heex) belongs to the separate `home/2` action.
-
-The [page controller test](test/sample_app_web/controllers/page_controller_test.exs) still checks for the generated Phoenix welcome text at `/`. That expectation differs from the greeting served by the current route.
+Use Elixir 1.19.1, Erlang/OTP 28.1.1 and a local PostgreSQL role that can create `sample_app_dev`. From the repository root, run `mix setup`, then `mix phx.server`. The setup task prepares the database and assets. [Development database settings](config/dev.exs) · [Open the greeting](http://localhost:4000/)
