@@ -16,6 +16,17 @@ The request carries a connection object and a map of parameters into the control
 
 To compare the response with a rendered page, point the same route at `:home` in a local copy. The browser will then show the generated template the test is looking for. Keeping the URL fixed makes it easier to see what the controller contributes.
 
+## Check the route from a terminal
+
+With the server running, request the root and then the path that matches the action's name.
+
+```sh
+curl -i http://localhost:4000/
+curl -i http://localhost:4000/hello
+```
+
+The first request returns status 200, an HTML content type and the body `hello, world!`. The second returns 404. The router only exposes `hello/2` at `/`. To see which path Phoenix registered, run `mix phx.routes` and find the `GET /` entry beside `PageController :hello`. This also explains why adding a name to the root's query string leaves the greeting intact while adding a path segment changes the result.
+
 ## Run locally
 
 Use Elixir 1.19.1, Erlang/OTP 28.1.1 and a local PostgreSQL role that can create `sample_app_dev`. From the repository root, run `mix setup`, then `mix phx.server`. The setup task prepares the database and assets. [Development database settings](config/dev.exs) · [Open the greeting](http://localhost:4000/)
