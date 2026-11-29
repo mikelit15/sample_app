@@ -10,6 +10,12 @@ When the browser requests `GET /`, the Phoenix router matches the path to `PageC
 
 The controller also has a `home/2` action that renders a HEEx template. Editing that template changes what `home/2` would render. To change the page at the current URL, edit the text in `hello/2`. The controller test still expects the welcome page from the original template. [Home template](lib/sample_app_web/controllers/page_html/home.html.heex) · [Controller test](test/sample_app_web/controllers/page_controller_test.exs)
 
+## What Phoenix does for a one-line page
+
+The request carries a connection object and a map of parameters into the controller. The function's second argument is named `_params` because the action does not use it. Try `/?name=Ada` locally. Nothing in the action reads `name`, so the response is still `hello, world!`. A refresh repeats the same request without creating a record. PostgreSQL is part of the project's standard setup, but the greeting itself never queries it.
+
+To compare the response with a rendered page, point the same route at `:home` in a local copy. The browser will then show the generated template the test is looking for. Keeping the URL fixed makes it easier to see what the controller contributes.
+
 ## Run locally
 
 Use Elixir 1.19.1, Erlang/OTP 28.1.1 and a local PostgreSQL role that can create `sample_app_dev`. From the repository root, run `mix setup`, then `mix phx.server`. The setup task prepares the database and assets. [Development database settings](config/dev.exs) · [Open the greeting](http://localhost:4000/)
